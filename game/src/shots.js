@@ -2,7 +2,7 @@
 // fast-forwards it with the game's own systems, so every screenshot shows a
 // genuine moment — a drafted deck, relics, intents and all.
 
-import { startCombat, gainHeat } from './combat.js';
+import { burst, floater, fx, startCombat, gainHeat } from './combat.js';
 import { enterNode } from './input.js';
 import { openShop } from './rooms.js';
 import { makeCard, reachableNodes } from './state.js';
@@ -51,25 +51,42 @@ export function stageShot(run, params) {
     climbTo(run, 15);
     run.hp = 63;
     startCombat(run, 'boss');
-    gainHeat(run, 7);
+    gainHeat(run, 5);
+    run.combat.hand = ['supernova', 'phoenixStrike', 'kindleBlade', 'coalHeart', 'wildfire']
+      .map((id) => makeCard(id));
     run.combat.enemies[0].burn = 5;
     run.combat.enemies[0].vuln = 2;
     run.message = 'The Cinder King rises from his throne of coals!';
     run.messageTime = 9;
     return true;
   }
-  // cover: a mid-spire elite fight, hand full, fire rising.
+  // cover: a mid-spire elite fight at the moment of IGNITION — hand full of
+  // drafted cards, fireball mid-flight, damage number popping.
   climbTo(run, 9);
   run.hp = 57;
   startCombat(run, 'elite');
-  gainHeat(run, 6);
+  gainHeat(run, 10);
+  run.combat.hand = ['cometFall', 'kindleBlade', 'immolate', 'coalHeart', 'crownOfCoals']
+    .map((id) => makeCard(id));
+  run.combat.hand[1].upgraded = true;
   run.combat.block = 11;
   run.combat.strength = 2;
   run.combat.enemies[0].burn = 4;
   run.combat.enemies[0].vuln = 2;
-  run.combat.enemies[0].hp = Math.round(run.combat.enemies[0].maxHp * 0.68);
-  run.selectedCard = 1;
-  run.message = 'IGNITION is close — one more card stokes the fire!';
+  run.combat.enemies[0].hp = Math.round(run.combat.enemies[0].maxHp * 0.62);
+  run.combat.enemies[0].flash = 0.18;
+  run.selectedCard = 0;
+  run.castT = 0.3;
+  fx(run, 'bolt', 368, 300, '#ff9a3d', { tx: 880, ty: 382 });
+  fx(run, 'slash', 880, 382, '#ffd98a', { angle: -0.55, big: true });
+  burst(run, 880, 388, '#c39bf0', 22);
+  burst(run, 300, 380, '#ffb347', 30);
+  floater(run, 748, 330, '-27', '#ffb347', 40);
+  // Freeze the staged instant so the screenshot catches it mid-flight.
+  run.fx.forEach((f) => { f.t = (f.kind === 'bolt' ? 0.47 : 0.29) * 999; f.life = 999; });
+  run.floaters.forEach((f) => { f.t = 0.2; f.life = 999; });
+  run.particles.forEach((p) => { p.life = 999; p.vx = 0; p.vy = 0; });
+  run.message = 'IGNITION! Attacks burn half again as hot!';
   run.messageTime = 9;
   return true;
 }

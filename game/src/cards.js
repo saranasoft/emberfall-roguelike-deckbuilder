@@ -44,6 +44,15 @@ export const CARDS = {
   infernoForm: { name: 'Inferno Form', type: 'power', rarity: 'rare', cost: 3, icon: 'flame', igniteBonus: 1, heat: 4, text: 'Igniting also grants +1 Energy and draws 1 extra card.', up: { cost: 2, text: 'Igniting also grants +1 Energy and draws 1 extra card.' } },
   rebirth:     { name: 'Rebirth', type: 'skill', rarity: 'rare', cost: 2, icon: 'phoenix', heal: 14, exhaust: true, heat: 2, text: 'Heal 14 HP. Exhaust.', up: { heal: 20, text: 'Heal 20 HP. Exhaust.' } },
   wildfire:    { name: 'Wildfire', type: 'attack', rarity: 'rare', cost: 1, icon: 'flame', dmg: 8, burn: 6, heat: 2, text: 'Deal 8 damage. Apply 6 Burn.', up: { dmg: 10, burn: 9, text: 'Deal 10 damage. Apply 9 Burn.' } },
+  // ---- second draft wave -------------------------------------------------
+  glassDagger: { name: 'Glass Dagger', type: 'attack', rarity: 'common', cost: 0, icon: 'blade', dmg: 5, vuln: 1, heat: 1, text: 'Deal 5 damage. Apply 1 Vulnerable.', up: { dmg: 7, vuln: 2, text: 'Deal 7 damage. Apply 2 Vulnerable.' } },
+  bellows:     { name: 'Bellows', type: 'skill', rarity: 'common', cost: 1, icon: 'wind', heat: 5, exhaust: true, text: 'Gain 5 Heat. Exhaust.', up: { heat: 7, text: 'Gain 7 Heat. Exhaust.' } },
+  cinderStep:  { name: 'Cinder Step', type: 'skill', rarity: 'common', cost: 1, icon: 'boot', block: 6, draw: 1, heat: 1, text: 'Gain 6 Block. Draw 1 card.', up: { block: 9, text: 'Gain 9 Block. Draw 1 card.' } },
+  magmaSlam:   { name: 'Magma Slam', type: 'attack', rarity: 'uncommon', cost: 2, icon: 'hammer', dmg: 11, aoe: true, heat: 2, text: 'Deal 11 damage to ALL enemies.', up: { dmg: 15, text: 'Deal 15 damage to ALL enemies.' } },
+  ashPhoenix:  { name: 'Ash Phoenix', type: 'skill', rarity: 'uncommon', cost: 1, icon: 'phoenix', heal: 4, draw: 2, exhaust: true, heat: 2, text: 'Heal 4 HP. Draw 2 cards. Exhaust.', up: { heal: 7, text: 'Heal 7 HP. Draw 2 cards. Exhaust.' } },
+  kilnMaster:  { name: 'Kiln Master', type: 'power', rarity: 'uncommon', cost: 1, icon: 'bell', dex: 1, heatPerTurn: 1, heat: 2, text: 'Gain 1 Dexterity. Gain 1 Heat each turn.', up: { dex: 2, text: 'Gain 2 Dexterity. Gain 1 Heat each turn.' } },
+  cometFall:   { name: 'Comet Fall', type: 'attack', rarity: 'rare', cost: 2, icon: 'sun', dmg: 9, hits: 3, heat: 3, text: 'Deal 9 damage 3 times.', up: { dmg: 12, text: 'Deal 12 damage 3 times.' } },
+  crownOfCoals:{ name: 'Crown of Coals', type: 'power', rarity: 'rare', cost: 2, icon: 'crown', strength: 2, burnAura: 1, heat: 3, text: 'Gain 2 Strength. At turn start, apply 1 Burn to ALL enemies.', up: { strength: 3, burnAura: 2, text: 'Gain 3 Strength. At turn start, apply 2 Burn to ALL enemies.' } },
   // ---- curses ------------------------------------------------------------
   wetAsh:      { name: 'Wet Ash', type: 'curse', rarity: 'curse', cost: 99, icon: 'smoke', unplayable: true, text: 'Unplayable. It only weighs the deck down.', up: {} },
   coldIron:    { name: 'Cold Iron', type: 'curse', rarity: 'curse', cost: 99, icon: 'hammer', unplayable: true, text: 'Unplayable. While in hand, lose 1 Heat each turn.', up: {} },

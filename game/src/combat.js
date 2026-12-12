@@ -107,6 +107,14 @@ export function burst(run, x, y, color, count = 18) {
   }
 }
 
+// Combat juice: slash arcs, fireball projectiles, shockwave rings and
+// lunge/cast timers that render.js turns into motion. Purely cosmetic —
+// the rules above never read them back.
+export function fx(run, kind, x, y, color = '#ffb347', extra = {}) {
+  run.fx = run.fx || [];
+  run.fx.push({ kind, x, y, color, t: 0, life: kind === 'bolt' ? 0.34 : 0.42, ...extra });
+}
+
 function damageEnemy(run, enemy, raw, source = 'card') {
   if (enemy.dead) return 0;
   let dmg = raw;
@@ -125,6 +133,10 @@ function damageEnemy(run, enemy, raw, source = 'card') {
   floater(run, pos.x, pos.y - 118, blocked && !dealt ? 'BLOCKED' : `-${dealt}`,
     dealt >= 18 ? '#ffb347' : '#f3e2c7', dealt >= 18 ? 38 : 27);
   burst(run, pos.x, pos.y - 40, enemy.hue, 12);
+  fx(run, 'slash', pos.x, pos.y - 46, dealt >= 18 ? '#ffd98a' : '#fff2df',
+    { angle: -0.7 + Math.random() * 0.5, big: dealt >= 18 });
+  fx(run, 'ring', pos.x, pos.y - 40, enemy.hue);
+  if (source === 'card') fx(run, 'bolt', 368, 300, '#ff9a3d', { tx: pos.x, ty: pos.y - 46 });
   sfx(dealt >= 14 ? 'heavy' : 'hit');
   if (enemy.hp <= 0 && !enemy.dead) {
     enemy.dead = true;
@@ -196,6 +208,8 @@ export function playCard(run, index, target = null) {
   c.hand.splice(index, 1);
   run.selectedCard = -1;
   run.stats.cardsPlayed += 1;
+  run.castT = 0.45;
+  fx(run, 'ring', 300, 380, def.type === 'attack' ? '#ff9a3d' : '#57c7bd');
 
   if (def.heat) gainHeat(run, def.heat);
   if (def.block || def.kindleBlock) {
@@ -279,7 +293,9 @@ function enemyAct(run, enemy) {
     }
   }
   if (!intent) return;
+  enemy.lunge = 0.5;
   if (intent.kind === 'attack') {
+    fx(run, 'bolt', enemyPos(run, enemy).x - 40, 330, enemy.hue, { tx: 300, ty: 360 });
     const hits = intent.hits || 1;
     for (let h = 0; h < hits; h++) damagePlayer(run, intent.dmg, enemy);
   } else if (intent.kind === 'defend') {
@@ -306,8 +322,11 @@ export function updateCombat(run, dt) {
   c.enemies.forEach((e) => {
     e.flash = Math.max(0, e.flash - dt);
     e.shake = Math.max(0, e.shake - dt);
+    e.lunge = Math.max(0, (e.lunge || 0) - dt);
     if (e.dead) e.deathT += dt;
   });
+  run.castT = Math.max(0, (run.castT || 0) - dt);
+  if (run.fx) run.fx = run.fx.filter((f) => (f.t += dt) < f.life);
   if (c.phase !== 'enemies' || run.screen !== 'combat') return;
   c.enemyTimer -= dt;
   if (c.enemyTimer > 0) return;

@@ -15,8 +15,15 @@ at each turn's end.
 ## What's inside
 
 - A branching map of 15 floors: fights, elites, shops, shrines, events, boss
-- 36 cards across attacks, skills, powers and curses, with upgrades
-- 11 enemy types with readable intents (attack / defend / buff / debuff)
+- 44 cards across attacks, skills, powers and curses, with upgrades,
+  rarity frames, painted art windows and keyword chips
+- 11 enemy types with readable intents (attack / defend / buff / debuff),
+  speech-bubble telegraphs, lunge attacks and status chips
+- Combat juice: fireball projectiles, slash arcs, shockwave rings, damage
+  numbers that pop, burning foes, shield bubbles, targeting reticles,
+  a flame-crowned Ignition state and a cast-animated ash-witch
+- A living hall: ember moon, burning skyline, stained-glass arches with
+  light shafts, banners, a glowing rune circle and drifting embers
 - Burn, Vulnerable, Weak, Strength, Dexterity and Block systems
 - Relics, potions, gold, card drafting, shop removal, rest-or-upgrade shrines
 - Seeded runs (`?seed=N` replays the same spire), synthesized WebAudio sound
